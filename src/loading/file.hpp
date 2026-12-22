@@ -1,12 +1,7 @@
 #pragma once
 
+#include <cstdint>
 #include <filesystem>
-#include <iostream>
-#include <algorithm>
-#include <cstring>
-#include <fstream>
-#include <string>
-#include <vector>
 
 enum class Format {
   Unknown,
@@ -17,3 +12,7 @@ enum class Format {
   HDF5,
   ONNX
 };
+
+bool file_exists(const std::filesystem::path& file_path);
+Format detectFile(const std::filesystem::path& file_path);
+std::uintmax_t file_size(const std::filesystem::path& file_path);
