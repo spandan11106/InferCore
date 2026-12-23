@@ -41,7 +41,7 @@ Format detectFile(const std::filesystem::path& file_path) {
   return Format::Unknown;
 }
 
-std::uintmax_t file_size(const std::filesystem::path& file_path) {
+std::uintmax_t filesize(const std::filesystem::path& file_path) {
   if (detectFile(file_path) == Format::Unknown) {
     std::cerr << "Error: Unsupported or invalid file\n";
     return 0;

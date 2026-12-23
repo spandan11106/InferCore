@@ -10,4 +10,4 @@ enum class Format {
 
 bool file_exists(const std::filesystem::path& file_path);
 Format detectFile(const std::filesystem::path& file_path);
-std::uintmax_t file_size(const std::filesystem::path& file_path);
+std::uintmax_t filesize(const std::filesystem::path& file_path);
