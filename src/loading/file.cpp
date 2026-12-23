@@ -31,29 +31,12 @@ Format detectFile(const std::filesystem::path& file_path) {
   std::transform(ext.begin(), ext.end(), ext.begin(),
                  [](unsigned char c) { return std::tolower(c); });
 
-  if (std::memcmp(header, "GGUF", 4) == 0)
-    return Format::GGUF;
-
-  if (header[0] == 0x93 && std::memcmp(header + 1, "NUMPY", 5) == 0)
-    return Format::Numpy;
-
-  const uint8_t hdf5Sig[8] = {0x89, 0x48, 0x44, 0x46, 0x0D, 0x0A, 0x1A, 0x0A};
-  if (std::memcmp(header, hdf5Sig, 8) == 0)
-    return Format::HDF5;
-
-  if ((ext == ".pt" || ext == ".pth" || ext == ".bin") &&
-      header[0] == 0x50 && header[1] == 0x4B &&
-      header[2] == 0x03 && header[3] == 0x04)
-    return Format::PyTorchZip;
-
   if (ext == ".safetensors" && header[8] == '{') {
     uint64_t jsonLen = 0;
     std::memcpy(&jsonLen, header, sizeof(uint64_t));
     if (jsonLen > 0 && jsonLen < sz)
       return Format::SafeTensors;
   }
-
-  if (ext == ".onnx") return Format::ONNX;
 
   return Format::Unknown;
 }

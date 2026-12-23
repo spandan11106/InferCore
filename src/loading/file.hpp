@@ -5,12 +5,7 @@
 
 enum class Format {
   Unknown,
-  SafeTensors,
-  GGUF,
-  PyTorchZip,
-  Numpy,
-  HDF5,
-  ONNX
+  SafeTensors
 };
 
 bool file_exists(const std::filesystem::path& file_path);
